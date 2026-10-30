@@ -2,9 +2,9 @@
 ---
 
 /* TEAM */
-Primary Contact: foo
+Primary Contact: Victor Kaillo
 Site: {{ site.url }}/about/
-Twitter: https://twitter.com/{{ site.owner.twitter }}
+Twitter: {{ site.owner.twitter }}
 
 /* THANKS */
 Design Contributors: {{ site.url }}/disclosure/

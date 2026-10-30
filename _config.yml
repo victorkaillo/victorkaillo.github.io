@@ -8,8 +8,7 @@ encoding: utf-8
 
 # Setup
 title:               Victor Kaillo
-#tagline:             'foo's website
-description:         Bem-vindo ao meu perfil pessoal...
+description:         Engenheiro de software com foco em backend e engenharia de dados.
 url: https://victorkaillo.github.io/
 baseurl: ""
 urlimg: "/images/"
@@ -105,7 +104,6 @@ links:
 
 # Twitter stream widget:
 # Replace xyz123abc with your twitter widget id from https://twitter.com/settings/widgets
-twitter_widget_id: ""
 
 # Add disqus username for Disqus comment board:
 #disqus_shortname: victorkaillo
@@ -113,6 +111,3 @@ twitter_widget_id: ""
 # Analytics and webmaster tools stuff goes here
 #google_analytics:   victorkaillo
 
-#### For dummy website only - remove if you wish ####
-version: 1.1.1
-## END ##

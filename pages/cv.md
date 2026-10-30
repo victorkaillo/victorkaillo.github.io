@@ -8,7 +8,7 @@ description: "Curriculum Vitae / Resume"
 tags:
   - cv
   - resume
-  - "foo boo"
+  - "victor kaillo"
 comments: false
 imagesummary: foo.png
 modified: "2016-02-13"
@@ -27,9 +27,6 @@ style: |
 <a href="{{ site.owner.linkedin }}" class="social-icons" title="LinkedIn profile"><i class="fa fa-linkedin"></i></a>
 <a href="{{ site.url }}/files/cv.pdf" class="social-icons" title="Printer friendly format"><i class="fa fa-print"></i></a>
 </span>
-
-{:.text-center}
-[Publications]({{ site.url }}/about/publications/) \| [ORCID profile](https://orcid.org/{{ site.owner.orcid }}) \| [Google Scholar profile](https://scholar.google.com/citations?user={{ site.owner.gscholar }}&hl=en) 
 
 <!-- Alternaetly, user html5 embed tag -->
 <iframe src="{{ site.url }}/files/cv.pdf" width="100%" style="height: 100vh;"></iframe>
