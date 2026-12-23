@@ -42,7 +42,7 @@ const c = casos[idioma], t = textos[idioma];
   <section class="faixa claro">
     <h2>{c.ia.h2}</h2>
     <dl class="tres">{c.ia.itens.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
-    <p class="acoes">{t.casos.itens.filter((i) => i.id !== 'ekklesia').map((i) => <a href={`${idioma === 'pt' ? '/' : '/en/'}${i.id}/`}>{i.nome}</a>)}</p>
+    <p class="acoes">{t.casos.itens.filter((i) => i.id === 'agent' || i.id === 'evals').map((i) => <a href={`${idioma === 'pt' ? '/' : '/en/'}${i.id}/`}>{i.nome}</a>)}</p>
   </section>
 
   <section class="faixa">

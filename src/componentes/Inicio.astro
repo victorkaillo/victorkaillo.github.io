@@ -7,6 +7,7 @@ import { estudos, medidoEm } from '../dados';
 import inicio from '../assets/app-inicio.png';
 import licao from '../assets/app-licao.png';
 import painel from '../assets/painel.png';
+import jayro from '../assets/jayro-depois.png';
 const { idioma } = Astro.props as { idioma: Idioma };
 const t = textos[idioma];
 const base = idioma === 'pt' ? '/' : '/en/';
@@ -38,9 +39,10 @@ const chaves = ['quicksort', 'hash', 'radix'] as const;
 
   <section id="casos" class="faixa claro">
     <h2>{t.casos.h2}</h2>
-    <div class="tres cartoes">{t.casos.itens.map((c) => <article class="cartao">
+    <div class="cartoes">{t.casos.itens.map((c) => <article class="cartao">
       <div class="vista">
         {c.id === 'ekklesia' && <Image src={painel} alt="" width={800} />}
+        {c.id === 'jayro' && <Image src={jayro} alt="" width={1000} />}
         {c.id === 'agent' && <ul class="rotas">{t.casos.rotas.map(([m, f]) => <li><q>{m}</q><span>{f}</span></li>)}</ul>}
         {c.id === 'evals' && <ul class="barras">{t.casos.camadas.map(([a, n]) => <li><span>{a}</span><strong>{n}</strong><i style={`width:${(Number(n) / 121) * 100}%`} /></li>)}</ul>}
       </div>

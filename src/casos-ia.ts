@@ -1,6 +1,6 @@
 import type { Idioma } from './textos';
 
-/** Estudos de caso do agente conversacional e do validador. */
+/** Estudos de caso do agente conversacional, do validador e do site do Pr. Jayro Kaillo. */
 const pt = {
   rotulos: {
     funciona: 'Como funciona',
@@ -8,6 +8,12 @@ const pt = {
     problema: 'Problema',
     escolha: 'Escolha',
     outros: 'Outros estudos de caso',
+    antes: 'Antes',
+    depois: 'Depois',
+    visitar: 'Abrir o site',
+    telaAntes: 'Página de eventos do site anterior',
+    telaDepois: 'Página de seminários do site novo',
+    medicao: 'Peso medido em 23/12/2026, com a página inteira carregada, nos dois sites publicados.',
   },
   agent: {
     titulo: 'Agente conversacional, estudo de caso',
@@ -45,7 +51,7 @@ const pt = {
       ['Usar o modelo só quando precisa', 'Chamar a IA a cada toque em botão custa dinheiro e deixa a conversa lenta.', 'Botões, confirmações e provas em andamento vão para o fluxo certo por regras. O texto livre é classificado por um modelo rápido.'],
       ['Responder com base no material', 'Um modelo sem referência pode responder com confiança o que não sabe.', 'Antes de responder, o agente busca trechos no material geral e no da própria igreja, em índices separados. Se a busca por significado cair, entra uma busca por palavras.'],
       ['IA que não pode ficar muda', 'O agente depende de um provedor externo, que pode falhar, recusar a chamada ou atingir o limite de uso.', 'Qualquer erro do Claude passa a pergunta para um GPT de reserva.'],
-      ['Conversas em várias etapas', 'Uma prova leva várias mensagens, e a pessoa pode mudar de assunto no meio.', 'A etapa fica guardada no banco. Assim a conversa continua de onde parou, e o botão de uma lição nova passa na frente de um convite de prova antigo.'],
+      ['Conversas em várias etapas', 'Uma prova leva várias mensagens, e a pessoa pode parar no meio.', 'A etapa fica guardada no banco. Assim a conversa continua de onde parou, e o botão de uma lição nova passa na frente de um convite de prova antigo.'],
     ],
   },
   evals: {
@@ -86,6 +92,45 @@ const pt = {
       ['Medir também a espera', 'Uma resposta certa que demora também atrapalha a conversa.', 'Cada execução registra a média, a mediana, o p95 e o tempo máximo de resposta, por tipo de teste.'],
     ],
   },
+  jayro: {
+    titulo: 'Site do Pr. Jayro Kaillo, estudo de caso',
+    descricao: 'Como refiz do zero o site de um pastor e escritor, em Astro, para receber convites de igrejas.',
+    h1: 'Um site refeito para receber convites',
+    intro: 'O Pr. Jayro Kaillo prega, dá seminários e escreve livros. Refiz o site dele em torno de uma ação: convidá-lo para uma igreja.',
+    fatos: [
+      ['Papel', 'Desenho e desenvolvimento'],
+      ['Situação', 'No ar'],
+      ['Entrega', 'Dezembro de 2026'],
+      ['Base', 'Astro, TypeScript e GitHub Actions'],
+    ],
+    problema: [
+      'O site anterior apresentava o ministério e os eventos, mas o contato ficava só na página da loja, para quem queria livros. Uma igreja interessada em um seminário não tinha um caminho claro.',
+      'A página de eventos também pesava mais de 3 MB no celular, porque os cartazes iam no tamanho original.',
+    ],
+    passos: [
+      ['Conteúdo', 'Livros e seminários ficam em arquivos próprios, separados do desenho das páginas.'],
+      ['Conferência', 'Se faltar uma capa, um tema ou um campo, o site não é gerado.'],
+      ['Publicação', 'O GitHub Actions gera as páginas, confere os links internos e publica.'],
+      ['Convite', 'A igreja preenche o que souber, e a mensagem abre pronta no WhatsApp.'],
+    ],
+    exemplos: {
+      h2: 'Antes e depois',
+      p: 'A página de eventos, que virou a de seminários.',
+      colunas: ['O que mudou', 'Antes', 'Depois'],
+      linhas: [
+        ['Peso da página no celular', '3,6 MB', 'Cerca de 100 kB'],
+        ['Domínios de terceiros ao abrir', 'Dois, do Google Fonts', 'Nenhum'],
+        ['Como convidar', 'Contato só na página da loja', 'Formulário em todas as páginas'],
+        ['Base', 'Bootstrap 4 e jQuery', 'HTML e CSS, com pouco JavaScript'],
+      ],
+    },
+    decisoes: [
+      ['Um site sem servidor', 'O conteúdo muda pouco e é igual para todos. Um servidor com banco de dados traria custo e manutenção sem ajudar quem visita.', 'O Astro gera páginas prontas, e o GitHub Pages as entrega. As fotos saem em vários tamanhos, e o celular baixa a menor que serve.'],
+      ['Convite sem guardar dados', 'Um formulário comum exige receber, guardar e proteger os dados de quem escreve.', 'O formulário só monta a mensagem e abre o WhatsApp da própria pessoa, que confere o texto antes de enviar. O site não guarda nada.'],
+      ['Texto confirmado antes de publicar', 'A biografia e os resumos falam em nome de outra pessoa. Um erro ali não aparece em teste nenhum.', 'As dúvidas de conteúdo ficam em uma lista no projeto. Enquanto houver uma obrigatória em aberto, a publicação falha.'],
+      ['Um preço, em um lugar só', 'Os livros já são vendidos na Livraria Kaillo. Repetir o preço no site criaria dois valores para manter iguais.', 'O site mostra a capa e o título, e o link leva à página do livro na loja.'],
+    ],
+  },
 };
 
 type CasosIA = typeof pt;
@@ -97,6 +142,12 @@ const en: CasosIA = {
     problema: 'Problem',
     escolha: 'Choice',
     outros: 'Other case studies',
+    antes: 'Before',
+    depois: 'After',
+    visitar: 'Open the site (in Portuguese)',
+    telaAntes: 'Events page on the previous site',
+    telaDepois: 'Seminars page on the new site',
+    medicao: 'Weight measured on 23 December 2026, with the whole page loaded, on both published sites.',
   },
   agent: {
     titulo: 'Conversational agent, case study',
@@ -134,7 +185,7 @@ const en: CasosIA = {
       ['Using the model only when needed', 'Calling the AI on every button tap costs money and slows the chat down.', 'Buttons, confirmations and exams in progress reach the right flow through rules. Free text is classified by a fast model.'],
       ['Answering from the material', 'A model with no reference can answer confidently about things it does not know.', 'Before answering, the agent searches the general material and the church’s own, in separate indexes. If search by meaning is down, keyword search takes over.'],
       ['AI that cannot go silent', 'The agent depends on an outside provider, which can fail, reject a call or hit a usage limit.', 'Any Claude error sends the question to a fallback GPT model.'],
-      ['Conversations with several steps', 'An exam takes several messages, and people may change the subject halfway.', 'The current step is stored in the database. The chat continues where it stopped, and the button for a new lesson goes ahead of an old exam invitation.'],
+      ['Conversations with several steps', 'An exam takes several messages, and people may stop halfway.', 'The current step is stored in the database. The chat continues where it stopped, and the button for a new lesson goes ahead of an old exam invitation.'],
     ],
   },
   evals: {
@@ -173,6 +224,45 @@ const en: CasosIA = {
       ['Who gives the grade', 'A model that evaluates another model can make the same mistakes.', 'Each case passes or fails by fixed rules. AI comes in afterwards, to summarise and point out patterns.'],
       ['Where the error came from', 'When an answer based on the material is wrong, the cause may be the search or the model.', 'The evaluator records what the search by meaning found, with sources and a preview. That shows whether to start with the search or with the answer.'],
       ['Measuring the wait too', 'A correct answer that takes too long also gets in the way.', 'Each run records the average, median, p95 and maximum response time, by type of test.'],
+    ],
+  },
+  jayro: {
+    titulo: 'Pr. Jayro Kaillo’s website, case study',
+    descricao: 'How I rebuilt a pastor and author’s website from scratch, in Astro, to bring in invitations from churches.',
+    h1: 'A website rebuilt to bring in invitations',
+    intro: 'Pastor Jayro Kaillo preaches, runs seminars and writes books. I rebuilt his website around one action: inviting him to a church.',
+    fatos: [
+      ['Role', 'Design and development'],
+      ['Status', 'Live'],
+      ['Delivered', 'December 2026'],
+      ['Built with', 'Astro, TypeScript and GitHub Actions'],
+    ],
+    problema: [
+      'The previous site presented his ministry and events, but contact details were only on the shop page, for people who wanted books. A church interested in a seminar had no clear path.',
+      'The events page also weighed more than 3 MB on a phone, because the posters were sent at their original size.',
+    ],
+    passos: [
+      ['Content', 'Books and seminars live in their own files, apart from the page design.'],
+      ['Checks', 'The build stops if a cover, a topic or a field is missing.'],
+      ['Publishing', 'GitHub Actions builds the pages, checks the internal links and publishes.'],
+      ['Invitation', 'The church fills in what it knows, and the message opens ready to send on WhatsApp.'],
+    ],
+    exemplos: {
+      h2: 'Before and after',
+      p: 'The events page, which became the seminars page. The site is in Portuguese.',
+      colunas: ['What changed', 'Before', 'After'],
+      linhas: [
+        ['Page weight on a phone', '3.6 MB', 'About 100 kB'],
+        ['Third-party domains on load', 'Two, from Google Fonts', 'None'],
+        ['How to invite him', 'Contact on the shop page only', 'A form on every page'],
+        ['Built with', 'Bootstrap 4 and jQuery', 'HTML and CSS, with little JavaScript'],
+      ],
+    },
+    decisoes: [
+      ['A site with no server', 'The content rarely changes and is the same for everyone. A server with a database would add cost and upkeep without helping visitors.', 'Astro builds finished pages, and GitHub Pages serves them. Photos come in several sizes, and a phone downloads the smallest one that fits.'],
+      ['Invitations without storing data', 'An ordinary form means receiving, storing and protecting the details of whoever writes.', 'The form only puts the message together and opens the person’s own WhatsApp, where they check the text before sending. The site stores nothing.'],
+      ['Text confirmed before publishing', 'The biography and the summaries speak for someone else. No test can catch a mistake there.', 'Open questions about the content are kept in a list in the project. While a required one is unanswered, publishing fails.'],
+      ['One price, in one place', 'The books are already sold at Livraria Kaillo. Repeating the price on the site would mean keeping two values in step.', 'The site shows the cover and title, and the link goes to the book’s page in the shop.'],
     ],
   },
 };
