@@ -1,0 +1,57 @@
+---
+import '../estilo.css';
+import { textos, type Idioma } from '../textos';
+import contato from '../contato.json';
+interface Props { idioma: Idioma; titulo: string; descricao: string; caminho: string }
+const { idioma, titulo, descricao, caminho } = Astro.props;
+const t = textos[idioma];
+const base = idioma === 'pt' ? '/' : '/en/';
+const pt = caminho, en = '/en' + caminho;
+const abs = (p: string) => new URL(p, Astro.site).href;
+---
+<!doctype html>
+<html lang={t.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={abs(idioma === 'pt' ? pt : en)} />
+    <link rel="alternate" hreflang="pt-BR" href={abs(pt)} />
+    <link rel="alternate" hreflang="en" href={abs(en)} />
+    <link rel="alternate" hreflang="x-default" href={abs(en)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={abs(idioma === 'pt' ? pt : en)} />
+    <meta property="og:image" content={abs(`/og-${idioma}.png`)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600&display=swap" />
+  </head>
+  <body>
+    <header class="topo faixa">
+      <a class="marca" href={base}>Victor Kaillo</a>
+      <nav>
+        <a class="some" href={`${base}ekklesia/`}>{t.nav.projeto}</a>
+        <a class="some" href={`${base}#trabalho`}>{t.nav.trabalho}</a>
+        <a class="some" href={`${base}#estudos`}>{t.nav.estudos}</a>
+        <a href="#contato">{t.nav.contato}</a>
+        <a href={idioma === 'pt' ? en : pt} hreflang={t.outro.codigo} lang={t.outro.codigo}>{t.outro.rotulo}</a>
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer id="contato" class="faixa azul">
+      <h2>{t.contato.h2}</h2>
+      <p class="acoes">
+        <a class="botao" href={`mailto:${contato.email}`}>{t.contato.email}</a>
+        <a href="https://www.linkedin.com/in/victor-s-engineer">LinkedIn</a>
+        <a href="https://github.com/victorkaillo">GitHub</a>
+      </p>
+    </footer>
+  </body>
+</html>

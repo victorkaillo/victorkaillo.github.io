@@ -1,0 +1,42 @@
+---
+interface Props {
+  dados: { x: string[]; a: number[]; b: number[] };
+  t: { titulo: string; texto: string; eixo: string; unidade: string; a: string; b: string };
+  ver: string; lang: string;
+}
+const { dados, t, ver, lang } = Astro.props;
+const W = 360, H = 220, E = 44, D = 14, T = 12, B = 26;
+const max = Math.max(...dados.a, ...dados.b);
+const passo = [0.5, 1, 2, 50, 100, 200, 250, 500].find((p) => max / p <= 5) ?? max;
+const topo = Math.ceil(max / passo) * passo;
+const marcas = Array.from({ length: Math.round(topo / passo) + 1 }, (_, i) => i * passo);
+// O eixo X é proporcional ao valor ('1.000' → 1000, '20%' → 20), não à ordem.
+const xs = dados.x.map((r) => parseFloat(r.replace('.', '')));
+const px = (i: number) => E + ((xs[i] - xs[0]) * (W - E - D)) / (xs[xs.length - 1] - xs[0]);
+const py = (v: number) => T + (1 - v / topo) * (H - T - B);
+const linha = (vs: number[]) => vs.map((v, i) => `${i ? 'L' : 'M'}${px(i).toFixed(1)} ${py(v).toFixed(1)}`).join('');
+const n = (v: number) => v.toLocaleString(lang, { maximumFractionDigits: 2 });
+// Os rótulos com separador de milhar vêm no formato brasileiro.
+const x = dados.x.map((r) => (lang === 'en' ? r.replace('.', ',') : r));
+const series = [['a', t.a, dados.a], ['b', t.b, dados.b]] as const;
+---
+<figure class="estudo">
+  <figcaption><h3>{t.titulo}</h3><p>{t.texto}</p></figcaption>
+  <p class="legenda">{series.map(([c, nome]) => <span><i class={c} />{nome}</span>)}</p>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t.titulo}>
+    {marcas.map((m) => <g><line x1={E} x2={W - D} y1={py(m)} y2={py(m)} /><text x={E - 8} y={py(m) + 4} text-anchor="end">{n(m)}</text></g>)}
+    {x.map((r, i) => <text x={px(i)} y={H - 6} text-anchor={i === x.length - 1 ? 'end' : 'middle'} dx={i === x.length - 1 ? D : 0}>{r}</text>)}
+    {series.map(([c, nome, vs]) => <g class={c}>
+      <path d={linha(vs)} />
+      {vs.map((v, i) => <g><circle class="ponto" cx={px(i)} cy={py(v)} r="4.5" /><circle class="alvo" cx={px(i)} cy={py(v)} r="14"><title>{`${nome}, ${x[i]}: ${n(v)} ${t.unidade}`}</title></circle></g>)}
+    </g>)}
+  </svg>
+  <p class="eixo">{t.eixo} × {t.unidade}</p>
+  <details>
+    <summary>{ver}</summary>
+    <table>
+      <thead><tr><th>{t.eixo}</th><th>{t.a} ({t.unidade})</th><th>{t.b} ({t.unidade})</th></tr></thead>
+      <tbody>{x.map((r, i) => <tr><td>{r}</td><td>{n(dados.a[i])}</td><td>{n(dados.b[i])}</td></tr>)}</tbody>
+    </table>
+  </details>
+</figure>

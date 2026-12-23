@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Grafico from './Grafico.astro';
+import { textos, experiencia, type Idioma } from '../textos';
+import { estudos, medidoEm } from '../dados';
+import inicio from '../assets/app-inicio.png';
+import licao from '../assets/app-licao.png';
+import painel from '../assets/painel.png';
+const { idioma } = Astro.props as { idioma: Idioma };
+const t = textos[idioma];
+const caso = idioma === 'pt' ? '/ekklesia/' : '/en/ekklesia/';
+const cv = idioma === 'pt' ? '/cv/' : '/en/cv/';
+const chaves = ['quicksort', 'hash', 'radix'] as const;
+---
+<Base idioma={idioma} titulo={t.titulo} descricao={t.descricao} caminho="/">
+  <section class="hero azul faixa">
+    <div>
+      <h1>{t.hero.h1}</h1>
+      <p>{t.hero.p}</p>
+      <p class="acoes">
+        <a class="botao" href={caso}>{t.hero.cta}</a>
+        <a href={`/files/victor-kaillo-cv-${idioma}.pdf`}>{t.hero.cv}</a>
+        <a href="https://www.linkedin.com/in/victor-s-engineer">LinkedIn</a>
+        <a href="https://github.com/victorkaillo">GitHub</a>
+      </p>
+    </div>
+    <div class="fones">
+      <Image src={inicio} alt={t.hero.alt} width={560} loading="eager" />
+      <Image src={licao} alt={t.hero.alt2} width={560} loading="eager" />
+    </div>
+  </section>
+
+  <section class="faixa numeros" aria-label={t.numeros.titulo}>
+    <dl>{t.numeros.itens.map(([v, r]) => <div><dt>{r}</dt><dd>{v}</dd></div>)}</dl>
+    <p class="nota">{t.numeros.nota} {medidoEm[idioma]} {t.numeros.nota2}</p>
+  </section>
+
+  <section class="faixa dupla claro">
+    <div>
+      <h2>{t.caso.h2}</h2>
+      <p>{t.caso.p}</p>
+      <dl class="pontos">{t.caso.pontos.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+      <p><a class="botao" href={caso}>{t.caso.link}</a></p>
+    </div>
+    <figure>
+      <Image class="moldura" src={painel} alt={t.caso.alt} width={1200} />
+      <figcaption class="nota">{t.caso.legenda}</figcaption>
+    </figure>
+  </section>
+
+  <section id="trabalho" class="faixa">
+    <h2>{t.trabalho.h2}</h2>
+    <p class="intro">{t.trabalho.p}</p>
+    <dl class="quatro">{t.trabalho.itens.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+  </section>
+
+  <section class="faixa claro">
+    <h2>{t.experiencia.h2}</h2>
+    <ul class="lista">{experiencia.map((e) => <li>
+      <h3>{e.empresa}</h3>
+      <p><strong>{e.cargo[idioma]}</strong><br />{e.texto[idioma]}</p>
+      <p class="nota">{e.periodo}</p>
+    </li>)}</ul>
+    <p><a href={cv}>{t.experiencia.cv}</a></p>
+  </section>
+
+  <section id="estudos" class="faixa">
+    <h2>{t.estudos.h2}</h2>
+    <p class="intro">{t.estudos.p}</p>
+    <div class="tres">{chaves.map((c) => <Grafico dados={estudos[c]} t={t.estudos.itens[c]} ver={t.estudos.ver} lang={t.lang} />)}</div>
+  </section>
+
+  <section class="faixa claro">
+    <h2>{t.projetos.h2}</h2>
+    <ul class="lista">{t.projetos.itens.map((p) => <li>
+      <h3>{p.url ? <a href={p.url}>{p.nome}</a> : p.nome}</h3>
+      <p>{p.texto}</p>
+      <p class="nota">{p.estado}</p>
+    </li>)}</ul>
+  </section>
+</Base>
