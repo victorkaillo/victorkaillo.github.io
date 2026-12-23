@@ -94,9 +94,9 @@ const pt = {
   },
   jayro: {
     titulo: 'Site do Pr. Jayro Kaillo, estudo de caso',
-    descricao: 'Como refiz do zero o site de um pastor e escritor, em Astro, para receber convites de igrejas.',
-    h1: 'Um site refeito para receber convites',
-    intro: 'O Pr. Jayro Kaillo prega, dá seminários e escreve livros. Refiz o site dele em torno de uma ação: convidá-lo para uma igreja.',
+    descricao: 'Como refiz do zero o site de um pastor e escritor, em Astro, com páginas leves e contato em todas elas.',
+    h1: 'Um site refeito para ser leve no celular',
+    intro: 'O Pr. Jayro Kaillo prega, dá seminários e escreve livros. Refiz o site dele do zero, com quatro páginas e o contato em todas elas.',
     fatos: [
       ['Papel', 'Desenho e desenvolvimento'],
       ['Situação', 'No ar'],
@@ -104,14 +104,14 @@ const pt = {
       ['Base', 'Astro, TypeScript e GitHub Actions'],
     ],
     problema: [
-      'O site anterior apresentava o ministério e os eventos, mas o contato ficava só na página da loja, para quem queria livros. Uma igreja interessada em um seminário não tinha um caminho claro.',
+      'O site anterior apresentava o ministério e os eventos, mas o contato ficava só na página da loja, para quem queria livros. Quem se interessava por um seminário não tinha um caminho claro.',
       'A página de eventos também pesava mais de 3 MB no celular, porque os cartazes iam no tamanho original.',
     ],
     passos: [
       ['Conteúdo', 'Livros e seminários ficam em arquivos próprios, separados do desenho das páginas.'],
-      ['Conferência', 'Se faltar uma capa, um tema ou um campo, o site não é gerado.'],
+      ['Conferência', 'Se faltar uma capa, um tema ou um campo obrigatório, o site não é gerado.'],
       ['Publicação', 'O GitHub Actions gera as páginas, confere os links internos e publica.'],
-      ['Convite', 'A igreja preenche o que souber, e a mensagem abre pronta no WhatsApp.'],
+      ['Contato', 'Um botão no fim das páginas abre o WhatsApp com a mensagem começada.'],
     ],
     exemplos: {
       h2: 'Antes e depois',
@@ -120,13 +120,13 @@ const pt = {
       linhas: [
         ['Peso da página no celular', '3,6 MB', 'Cerca de 100 kB'],
         ['Domínios de terceiros ao abrir', 'Dois, do Google Fonts', 'Nenhum'],
-        ['Como convidar', 'Contato só na página da loja', 'Formulário em todas as páginas'],
+        ['Contato', 'Só na página da loja', 'No fim das quatro páginas'],
         ['Base', 'Bootstrap 4 e jQuery', 'HTML e CSS, com pouco JavaScript'],
       ],
     },
     decisoes: [
       ['Um site sem servidor', 'O conteúdo muda pouco e é igual para todos. Um servidor com banco de dados traria custo e manutenção sem ajudar quem visita.', 'O Astro gera páginas prontas, e o GitHub Pages as entrega. As fotos saem em vários tamanhos, e o celular baixa a menor que serve.'],
-      ['Convite sem guardar dados', 'Um formulário comum exige receber, guardar e proteger os dados de quem escreve.', 'O formulário só monta a mensagem e abre o WhatsApp da própria pessoa, que confere o texto antes de enviar. O site não guarda nada.'],
+      ['Contato sem formulário', 'Um formulário comum exige receber, guardar e proteger os dados de quem escreve.', 'Um botão abre o WhatsApp da própria pessoa, e a conversa segue por lá. O site não recebe nem guarda os dados dela.'],
       ['Texto confirmado antes de publicar', 'A biografia e os resumos falam em nome de outra pessoa. Um erro ali não aparece em teste nenhum.', 'As dúvidas de conteúdo ficam em uma lista no projeto. Enquanto houver uma obrigatória em aberto, a publicação falha.'],
       ['Um preço, em um lugar só', 'Os livros já são vendidos na Livraria Kaillo. Repetir o preço no site criaria dois valores para manter iguais.', 'O site mostra a capa e o título, e o link leva à página do livro na loja.'],
     ],
@@ -227,10 +227,10 @@ const en: CasosIA = {
     ],
   },
   jayro: {
-    titulo: 'Pr. Jayro Kaillo’s website, case study',
-    descricao: 'How I rebuilt a pastor and author’s website from scratch, in Astro, to bring in invitations from churches.',
-    h1: 'A website rebuilt to bring in invitations',
-    intro: 'Pastor Jayro Kaillo preaches, runs seminars and writes books. I rebuilt his website around one action: inviting him to a church.',
+    titulo: 'Pastor Jayro Kaillo’s website, case study',
+    descricao: 'How I rebuilt a pastor and author’s website from scratch, in Astro, with light pages and contact on every one.',
+    h1: 'A website rebuilt to be light on phones',
+    intro: 'Pastor Jayro Kaillo preaches, runs seminars and writes books. I rebuilt his website from scratch, with four pages and a way to contact him on each one.',
     fatos: [
       ['Role', 'Design and development'],
       ['Status', 'Live'],
@@ -238,14 +238,14 @@ const en: CasosIA = {
       ['Built with', 'Astro, TypeScript and GitHub Actions'],
     ],
     problema: [
-      'The previous site presented his ministry and events, but contact details were only on the shop page, for people who wanted books. A church interested in a seminar had no clear path.',
+      'The previous site presented his ministry and events, but contact details were only on the shop page, for people who wanted books. Anyone interested in a seminar had no clear path.',
       'The events page also weighed more than 3 MB on a phone, because the posters were sent at their original size.',
     ],
     passos: [
       ['Content', 'Books and seminars live in their own files, apart from the page design.'],
-      ['Checks', 'The build stops if a cover, a topic or a field is missing.'],
+      ['Checks', 'The build stops if a cover, a topic or a required field is missing.'],
       ['Publishing', 'GitHub Actions builds the pages, checks the internal links and publishes.'],
-      ['Invitation', 'The church fills in what it knows, and the message opens ready to send on WhatsApp.'],
+      ['Contact', 'A button at the end of the pages opens WhatsApp with the message already started.'],
     ],
     exemplos: {
       h2: 'Before and after',
@@ -254,13 +254,13 @@ const en: CasosIA = {
       linhas: [
         ['Page weight on a phone', '3.6 MB', 'About 100 kB'],
         ['Third-party domains on load', 'Two, from Google Fonts', 'None'],
-        ['How to invite him', 'Contact on the shop page only', 'A form on every page'],
+        ['Contact', 'On the shop page only', 'At the end of all four pages'],
         ['Built with', 'Bootstrap 4 and jQuery', 'HTML and CSS, with little JavaScript'],
       ],
     },
     decisoes: [
       ['A site with no server', 'The content rarely changes and is the same for everyone. A server with a database would add cost and upkeep without helping visitors.', 'Astro builds finished pages, and GitHub Pages serves them. Photos come in several sizes, and a phone downloads the smallest one that fits.'],
-      ['Invitations without storing data', 'An ordinary form means receiving, storing and protecting the details of whoever writes.', 'The form only puts the message together and opens the person’s own WhatsApp, where they check the text before sending. The site stores nothing.'],
+      ['Contact without a form', 'An ordinary form means receiving, storing and protecting the details of whoever writes.', 'A button opens the person’s own WhatsApp, and the conversation carries on there. The site neither receives nor stores their details.'],
       ['Text confirmed before publishing', 'The biography and the summaries speak for someone else. No test can catch a mistake there.', 'Open questions about the content are kept in a list in the project. While a required one is unanswered, publishing fails.'],
       ['One price, in one place', 'The books are already sold at Livraria Kaillo. Repeating the price on the site would mean keeping two values in step.', 'The site shows the cover and title, and the link goes to the book’s page in the shop.'],
     ],
