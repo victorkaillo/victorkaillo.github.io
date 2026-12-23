@@ -44,6 +44,7 @@ const chaves = ['quicksort', 'hash', 'radix'] as const;
         {c.id === 'ekklesia' && <Image src={painel} alt="" width={800} />}
         {c.id === 'jayro' && <Image src={jayro} alt="" width={1000} />}
         {c.id === 'agent' && <ul class="rotas">{t.casos.rotas.map(([m, f]) => <li><q>{m}</q><span>{f}</span></li>)}</ul>}
+        {c.id === 'quality' && <ul class="barras">{t.casos.modos.map(([a, n, u]) => <li><span>{a}</span><strong>{n} {u}</strong><i style={`width:${(Number(n) / 6) * 100}%`} /></li>)}</ul>}
         {c.id === 'evals' && <ul class="barras">{t.casos.camadas.map(([a, n]) => <li><span>{a}</span><strong>{n}</strong><i style={`width:${(Number(n) / 121) * 100}%`} /></li>)}</ul>}
       </div>
       <p class="tipo">{c.tipo}</p>
@@ -54,13 +55,7 @@ const chaves = ['quicksort', 'hash', 'radix'] as const;
     </article>)}</div>
   </section>
 
-  <section id="trabalho" class="faixa">
-    <h2>{t.trabalho.h2}</h2>
-    <p class="intro">{t.trabalho.p}</p>
-    <dl class="quatro">{t.trabalho.itens.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
-  </section>
-
-  <section class="faixa claro">
+  <section class="faixa">
     <h2>{t.experiencia.h2}</h2>
     <ul class="lista">{experiencia.map((e) => <li>
       <h3>{e.empresa}</h3>
@@ -68,6 +63,12 @@ const chaves = ['quicksort', 'hash', 'radix'] as const;
       <p class="nota">{e.periodo}</p>
     </li>)}</ul>
     <p><a href={cv}>{t.experiencia.cv}</a></p>
+  </section>
+
+  <section id="trabalho" class="faixa claro">
+    <h2>{t.trabalho.h2}</h2>
+    <p class="intro">{t.trabalho.p}</p>
+    <dl class="tres">{t.trabalho.itens.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
   </section>
 
   <section id="estudos" class="faixa">

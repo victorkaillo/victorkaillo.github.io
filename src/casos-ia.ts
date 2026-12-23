@@ -1,6 +1,6 @@
 import type { Idioma } from './textos';
 
-/** Estudos de caso do agente conversacional, do validador e do site do Pr. Jayro Kaillo. */
+/** Estudos de caso, menos o do Ekklesia, que fica em textos.ts. */
 const pt = {
   rotulos: {
     funciona: 'Como funciona',
@@ -90,6 +90,47 @@ const pt = {
       ['Quem dá a nota', 'Um modelo que avalia outro modelo pode errar junto com ele.', 'Cada caso é aprovado ou reprovado por regras fixas. A IA entra depois, para resumir e apontar padrões.'],
       ['De onde veio o erro', 'Quando uma resposta com fonte sai errada, a causa pode ser a busca ou o modelo.', 'O validador registra o que a busca por significado encontrou, com as fontes e uma prévia. Assim dá para ver se a investigação começa pela busca ou pela resposta.'],
       ['Medir também a espera', 'Uma resposta certa que demora também atrapalha a conversa.', 'Cada execução registra a média, a mediana, o p95 e o tempo máximo de resposta, por tipo de teste.'],
+    ],
+  },
+  quality: {
+    titulo: 'Avaliação de agentes de IA, estudo de caso',
+    descricao: 'Uma plataforma interna que mede a qualidade de agentes de IA, com respostas de referência e com conversas reais.',
+    h1: 'Uma plataforma para medir a qualidade de agentes de IA',
+    intro: 'Ela compara as respostas do agente com um gabarito aprovado e também avalia conversas reais, que não têm resposta certa anotada.',
+    fatos: [
+      ['Papel', 'Desenho e desenvolvimento'],
+      ['Contexto', 'Projeto interno, sob confidencialidade'],
+      ['Modos', 'Com gabarito e conversas reais'],
+      ['Base', 'Python, FastAPI, MongoDB e Angular'],
+    ],
+    problema: [
+      'Um agente que consulta documentos pode responder com texto fluente e, ainda assim, errar o conteúdo. Ler algumas respostas não mostra se uma mudança melhorou ou piorou o conjunto.',
+      'Testes preparados também não bastam. Pessoas reais perguntam coisas que ninguém previu, e para essas perguntas não há resposta de referência.',
+    ],
+    passos: [
+      ['Prepara', 'Perguntas e respostas esperadas entram em um arquivo, ganham uma versão e passam por revisão.'],
+      ['Roda', 'As perguntas vão para o agente em segundo plano, várias ao mesmo tempo, e a tela mostra o andamento.'],
+      ['Avalia', 'Um modelo dá nota de 1 a 5 em cada critério. Uma conta no código mede as palavras em comum com o gabarito.'],
+      ['Compara', 'As execuções aparecem lado a lado, com um aviso quando uma medida muda de uma para outra.'],
+    ],
+    exemplos: {
+      h2: 'O que cada medida responde',
+      p: 'Quatro das seis medidas funcionam sem gabarito. São elas que avaliam as conversas reais.',
+      colunas: ['Medida', 'Pergunta que ela responde', 'Precisa de gabarito'],
+      linhas: [
+        ['Fluência', 'O texto está bem escrito?', 'Não'],
+        ['Coerência', 'As ideias seguem uma ordem lógica?', 'Não'],
+        ['Relevância', 'A resposta trata do que foi perguntado?', 'Não'],
+        ['Fundamentação', 'A resposta se apoia nos documentos?', 'Não'],
+        ['Semelhança', 'O sentido é o mesmo da resposta esperada?', 'Sim'],
+        ['Palavras em comum', 'Quanto do texto esperado aparece na resposta?', 'Sim'],
+      ],
+    },
+    decisoes: [
+      ['Avaliar sem resposta certa', 'Escrever gabarito leva tempo e só cobre o que alguém previu. As conversas reais ficariam de fora.', 'Dois modos de avaliação. O gabarito serve para comparar versões do agente. As conversas reais usam só as quatro medidas que não dependem dele.'],
+      ['Quem confere o gabarito', 'Uma resposta esperada errada reprova um agente que acertou.', 'Cada versão chega como pendente e pode receber comentários por pergunta. Só uma versão aprovada pode virar a padrão. Um relatório aponta perguntas repetidas e campos vazios.'],
+      ['Uma nota só ou várias', 'Uma resposta aberta pode estar certa com outras palavras. Contar palavras iguais seria injusto, e uma nota única esconderia o motivo da falha.', 'Um modelo avalia o sentido, critério por critério. A contagem de palavras fica ao lado, como uma segunda medida que não depende de modelo.'],
+      ['Comparar o que é comparável', 'Se a nota muda, a causa pode ser o agente, o gabarito ou o modelo que avaliou.', 'Cada execução guarda a versão do gabarito e o modelo que deu as notas. Uma delas pode ser marcada como referência daquela versão.'],
     ],
   },
   jayro: {
@@ -224,6 +265,47 @@ const en: CasosIA = {
       ['Who gives the grade', 'A model that evaluates another model can make the same mistakes.', 'Each case passes or fails by fixed rules. AI comes in afterwards, to summarise and point out patterns.'],
       ['Where the error came from', 'When an answer based on the material is wrong, the cause may be the search or the model.', 'The evaluator records what the search by meaning found, with sources and a preview. That shows whether to start with the search or with the answer.'],
       ['Measuring the wait too', 'A correct answer that takes too long also gets in the way.', 'Each run records the average, median, p95 and maximum response time, by type of test.'],
+    ],
+  },
+  quality: {
+    titulo: 'Evaluating AI agents, case study',
+    descricao: 'An internal platform that measures the quality of AI agents, with reference answers and with real conversations.',
+    h1: 'A platform to measure the quality of AI agents',
+    intro: 'It compares the agent’s answers with an approved reference set, and also evaluates real conversations, which have no known right answer.',
+    fatos: [
+      ['Role', 'Design and development'],
+      ['Context', 'Internal project, under confidentiality'],
+      ['Modes', 'Reference set and real conversations'],
+      ['Built with', 'Python, FastAPI, MongoDB and Angular'],
+    ],
+    problema: [
+      'An agent that looks things up in documents can write fluently and still get the content wrong. Reading a few answers does not show whether a change made the whole better or worse.',
+      'Prepared tests are not enough either. Real people ask things nobody planned for, and those questions have no reference answer.',
+    ],
+    passos: [
+      ['Prepare', 'Questions and expected answers come in as a file, get a version and go through review.'],
+      ['Run', 'The questions go to the agent in the background, several at a time, and the screen shows the progress.'],
+      ['Evaluate', 'A model scores each criterion from 1 to 5. A calculation in code measures the words shared with the expected answer.'],
+      ['Compare', 'Runs appear side by side, with a warning when a measure changes from one to the next.'],
+    ],
+    exemplos: {
+      h2: 'What each measure answers',
+      p: 'Four of the six measures work without a reference answer. Those are the ones used on real conversations.',
+      colunas: ['Measure', 'The question it answers', 'Needs a reference'],
+      linhas: [
+        ['Fluency', 'Is the text well written?', 'No'],
+        ['Coherence', 'Do the ideas follow a logical order?', 'No'],
+        ['Relevance', 'Does the answer deal with what was asked?', 'No'],
+        ['Groundedness', 'Is the answer supported by the documents?', 'No'],
+        ['Similarity', 'Does it mean the same as the expected answer?', 'Yes'],
+        ['Shared words', 'How much of the expected text appears in the answer?', 'Yes'],
+      ],
+    },
+    decisoes: [
+      ['Evaluating without a right answer', 'Writing reference answers takes time and only covers what someone planned for. Real conversations would be left out.', 'Two modes. The reference set is for comparing versions of the agent. Real conversations use only the four measures that do not depend on it.'],
+      ['Who checks the reference set', 'A wrong expected answer fails an agent that was right.', 'Each version arrives as pending and can take comments on each question. Only an approved version can become the default. A report points out repeated questions and empty fields.'],
+      ['One score or several', 'An open answer can be right in different words. Counting matching words would be unfair, and a single score would hide the reason for a failure.', 'A model evaluates the meaning, one criterion at a time. The word count sits beside it, as a second measure that does not depend on a model.'],
+      ['Comparing like with like', 'When a score changes, the cause may be the agent, the reference set or the model that did the scoring.', 'Each run keeps the reference version and the model that did the scoring. One of them can be marked as the baseline for that version.'],
     ],
   },
   jayro: {

@@ -5,7 +5,7 @@ import { textos, type Idioma } from '../textos';
 import { casosIA } from '../casos-ia';
 import antes from '../assets/jayro-antes.jpg';
 import depois from '../assets/jayro-depois.png';
-interface Props { idioma: Idioma; caso: 'agent' | 'evals' | 'jayro' }
+interface Props { idioma: Idioma; caso: 'agent' | 'evals' | 'quality' | 'jayro' }
 const { idioma, caso } = Astro.props;
 const r = casosIA[idioma].rotulos, c = casosIA[idioma][caso], t = textos[idioma];
 const base = idioma === 'pt' ? '/' : '/en/';
@@ -38,7 +38,7 @@ const outros = t.casos.itens.filter((i) => i.id !== caso);
     </figure>)}</div>}
     <table class="mensagens" aria-labelledby="exemplos">
       <thead><tr>{c.exemplos.colunas.map((h) => <th scope="col">{h}</th>)}</tr></thead>
-      <tbody>{c.exemplos.linhas.map(([m, f, q]) => caso === 'jayro'
+      <tbody>{c.exemplos.linhas.map(([m, f, q]) => caso === 'jayro' || caso === 'quality'
         ? <tr><th scope="row">{m}</th><td>{f}</td><td><strong>{q}</strong></td></tr>
         : <tr><td><q>{m}</q></td><td><strong>{f}</strong></td><td>{q}</td></tr>)}</tbody>
     </table>
