@@ -141,7 +141,7 @@ const pt = {
       { id: 'ekklesia', tipo: 'Plataforma', nome: 'Ekklesia', texto: 'Acompanhamento de quem chega à igreja, com lições, painel para o pastor, app e pagamentos.', base: 'FastAPI, PostgreSQL, Next.js, Capacitor' },
       { id: 'agent', tipo: 'Agente de IA', nome: 'Agente conversacional', texto: 'Conversa pelo WhatsApp: entende a intenção, busca no material e conduz lições e provas.', base: 'LangGraph, Claude, Voyage AI, FAISS' },
       { id: 'evals', tipo: 'Avaliação de IA', nome: 'Validador do agente', texto: 'Roda 181 casos contra o agente, mostra o que falhou e gera um relatório de qualidade.', base: 'Python, FastAPI, Next.js, Claude' },
-      { id: 'quality', tipo: 'Avaliação de IA', nome: 'Qualidade de agentes de IA', texto: 'Plataforma interna que mede as respostas de um agente, com gabarito aprovado ou em conversas reais.', base: 'Python, FastAPI, MongoDB, Angular' },
+      { id: 'quality', tipo: 'Avaliação de IA', nome: 'Qualidade de agentes de IA', texto: 'Plataforma interna que mede as respostas de um agente, com gabarito aprovado ou em conversas reais.', base: 'Python, FastAPI, MongoDB' },
       { id: 'jayro', tipo: 'Site', nome: 'Pr. Jayro Kaillo', texto: 'Site refeito do zero, com os seminários, os livros e o contato do pastor em páginas leves.', base: 'Astro, TypeScript, GitHub Actions' },
     ],
     rotas: [['quero minha lição', 'Lição'], ['qual a agenda da semana?', 'Agenda'], ['to triste mas quero estudar a biblia', 'Conversa']],
@@ -150,10 +150,10 @@ const pt = {
   },
   trabalho: {
     h2: 'Como trabalho',
-    p: 'No Ekklesia, agentes de IA propõem, escrevem e revisam. Eu escolho o caminho, vejo o resultado antes de cada commit e faço o merge.',
+    p: 'No Ekklesia, agentes de IA propõem, escrevem e revisam. Eu escolho o caminho, aprovo o resultado antes do commit e faço o merge.',
     itens: [
       ['Decisão escrita', 'Mudanças importantes começam em uma issue. Quando há mais de um caminho, ficam registradas as opções e o motivo da escolha.'],
-      ['Testes', 'Toda correção ganha um teste. A suíte inteira roda em cada pull request do backend, com lint, checagem de tipos e migrations.'],
+      ['Testes', 'No backend, correção de bug ganha teste. A suíte inteira roda em cada pull request dele, com lint, checagem de tipos e migrations.'],
       ['Review', 'Um agente revisor lê a mudança antes do envio, e outro review automático roda no pull request.'],
     ],
   },
@@ -228,7 +228,7 @@ const en: Textos = {
       { id: 'ekklesia', tipo: 'Platform', nome: 'Ekklesia', texto: 'Follow-up for people who are new to a church, with lessons, a dashboard for the pastor, an app and payments.', base: 'FastAPI, PostgreSQL, Next.js, Capacitor' },
       { id: 'agent', tipo: 'AI agent', nome: 'Conversational agent', texto: 'Talks to people on WhatsApp: works out the intent, searches the material and runs lessons and exams.', base: 'LangGraph, Claude, Voyage AI, FAISS' },
       { id: 'evals', tipo: 'AI evaluation', nome: 'Agent evaluator', texto: 'Runs 181 cases against the agent, shows what failed and writes a quality report.', base: 'Python, FastAPI, Next.js, Claude' },
-      { id: 'quality', tipo: 'AI evaluation', nome: 'AI agent quality', texto: 'An internal platform that measures an agent’s answers, against an approved reference set or in real conversations.', base: 'Python, FastAPI, MongoDB, Angular' },
+      { id: 'quality', tipo: 'AI evaluation', nome: 'AI agent quality', texto: 'An internal platform that measures an agent’s answers, against an approved reference set or in real conversations.', base: 'Python, FastAPI, MongoDB' },
       { id: 'jayro', tipo: 'Website', nome: 'Pastor Jayro Kaillo', texto: 'A site rebuilt from scratch, with the pastor’s seminars, books and contact in light pages.', base: 'Astro, TypeScript, GitHub Actions' },
     ],
     rotas: [['I want my lesson', 'Lesson'], ['what’s on this week?', 'Schedule'], ['im sad but i want to study the bible', 'Conversation']],
@@ -237,10 +237,10 @@ const en: Textos = {
   },
   trabalho: {
     h2: 'How I work',
-    p: 'On Ekklesia, AI agents propose, write and review. I choose the direction, look at the result before each commit and do the merge.',
+    p: 'On Ekklesia, AI agents propose, write and review. I choose the direction, approve the result before it is committed and do the merge.',
     itens: [
       ['Written decisions', 'Important changes start as an issue. When there is more than one way to go, it records the options and the reason for the choice.'],
-      ['Tests', 'Every fix gets a test. The whole suite runs on every backend pull request, with linting, type checks and migrations.'],
+      ['Tests', 'On the backend, bug fixes get a test. The whole suite runs on every pull request there, with linting, type checks and migrations.'],
       ['Review', 'A reviewer agent reads the change before it is pushed, and a second automated review runs on the pull request.'],
     ],
   },

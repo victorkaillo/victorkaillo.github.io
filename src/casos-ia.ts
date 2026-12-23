@@ -98,10 +98,10 @@ const pt = {
     h1: 'Uma plataforma para medir a qualidade de agentes de IA',
     intro: 'Ela compara as respostas do agente com um gabarito aprovado e também avalia conversas reais, que não têm resposta certa anotada.',
     fatos: [
-      ['Papel', 'Desenho e desenvolvimento'],
+      ['Papel', 'Backend e avaliadores de IA'],
       ['Contexto', 'Projeto interno, sob confidencialidade'],
       ['Modos', 'Com gabarito e conversas reais'],
-      ['Base', 'Python, FastAPI, MongoDB e Angular'],
+      ['Base', 'Python, FastAPI e MongoDB'],
     ],
     problema: [
       'Um agente que consulta documentos pode responder com texto fluente e, ainda assim, errar o conteúdo. Ler algumas respostas não mostra se uma mudança melhorou ou piorou o conjunto.',
@@ -123,7 +123,7 @@ const pt = {
         ['Relevância', 'A resposta trata do que foi perguntado?', 'Não'],
         ['Fundamentação', 'A resposta se apoia nos documentos?', 'Não'],
         ['Semelhança', 'O sentido é o mesmo da resposta esperada?', 'Sim'],
-        ['Palavras em comum', 'Quanto do texto esperado aparece na resposta?', 'Sim'],
+        ['Palavras em comum', 'Quanto as palavras da resposta coincidem com as do texto esperado?', 'Sim'],
       ],
     },
     decisoes: [
@@ -273,10 +273,10 @@ const en: CasosIA = {
     h1: 'A platform to measure the quality of AI agents',
     intro: 'It compares the agent’s answers with an approved reference set, and also evaluates real conversations, which have no known right answer.',
     fatos: [
-      ['Role', 'Design and development'],
+      ['Role', 'Backend and AI evaluators'],
       ['Context', 'Internal project, under confidentiality'],
       ['Modes', 'Reference set and real conversations'],
-      ['Built with', 'Python, FastAPI, MongoDB and Angular'],
+      ['Built with', 'Python, FastAPI and MongoDB'],
     ],
     problema: [
       'An agent that looks things up in documents can write fluently and still get the content wrong. Reading a few answers does not show whether a change made the whole better or worse.',
@@ -298,7 +298,7 @@ const en: CasosIA = {
         ['Relevance', 'Does the answer deal with what was asked?', 'No'],
         ['Groundedness', 'Is the answer supported by the documents?', 'No'],
         ['Similarity', 'Does it mean the same as the expected answer?', 'Yes'],
-        ['Shared words', 'How much of the expected text appears in the answer?', 'Yes'],
+        ['Shared words', 'How closely do the words in the answer match the expected text?', 'Yes'],
       ],
     },
     decisoes: [
