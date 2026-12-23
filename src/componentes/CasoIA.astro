@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { textos, type Idioma } from '../textos';
+import { casosIA } from '../casos-ia';
+interface Props { idioma: Idioma; caso: 'agent' | 'evals' }
+const { idioma, caso } = Astro.props;
+const r = casosIA[idioma].rotulos, c = casosIA[idioma][caso], t = textos[idioma];
+const base = idioma === 'pt' ? '/' : '/en/';
+const outros = t.casos.itens.filter((i) => i.id !== caso);
+---
+<Base idioma={idioma} titulo={`${c.titulo} | Victor Kaillo`} descricao={c.descricao} caminho={`/${caso}/`}>
+  <section class="faixa azul abre">
+    <h1>{c.h1}</h1>
+    <p>{c.intro}</p>
+    <dl class="quatro">{c.fatos.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+  </section>
+
+  <section class="faixa texto">
+    <h2>{r.problema}</h2>
+    {c.problema.map((p) => <p>{p}</p>)}
+  </section>
+
+  <section class="faixa claro">
+    <h2>{r.funciona}</h2>
+    <ol class="quatro passos">{c.passos.map(([a, b]) => <li><h3>{a}</h3><p>{b}</p></li>)}</ol>
+  </section>
+
+  <section class="faixa">
+    <h2>{c.exemplos.h2}</h2>
+    <p class="intro">{c.exemplos.p}</p>
+    {caso === 'evals' && <dl class="tres camadas">{t.casos.camadas.map(([a, n, p]) => <div><dt>{a}</dt><dd><strong>{n}</strong> {p}</dd></div>)}</dl>}
+    <table class="mensagens">
+      <thead><tr>{c.exemplos.colunas.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+      <tbody>{c.exemplos.linhas.map(([m, f, q]) => <tr><td><q>{m}</q></td><td><strong>{f}</strong></td><td>{q}</td></tr>)}</tbody>
+    </table>
+  </section>
+
+  <section class="faixa claro">
+    <h2>{r.decisoes}</h2>
+    {c.decisoes.map(([nome, p, e]) => <article class="decisao">
+      <h3>{nome}</h3>
+      <div><h4>{r.problema}</h4><p>{p}</p></div>
+      <div><h4>{r.escolha}</h4><p>{e}</p></div>
+    </article>)}
+  </section>
+
+  <section class="faixa">
+    <h2>{r.outros}</h2>
+    <ul class="lista">{outros.map((o) => <li>
+      <h3><a href={`${base}${o.id}/`}>{o.nome}</a></h3>
+      <p>{o.texto}</p>
+    </li>)}</ul>
+  </section>
+</Base>

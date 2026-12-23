@@ -9,8 +9,8 @@ import licao from '../assets/app-licao.png';
 import painel from '../assets/painel.png';
 const { idioma } = Astro.props as { idioma: Idioma };
 const t = textos[idioma];
-const caso = idioma === 'pt' ? '/ekklesia/' : '/en/ekklesia/';
-const cv = idioma === 'pt' ? '/cv/' : '/en/cv/';
+const base = idioma === 'pt' ? '/' : '/en/';
+const cv = `${base}cv/`;
 const chaves = ['quicksort', 'hash', 'radix'] as const;
 ---
 <Base idioma={idioma} titulo={t.titulo} descricao={t.descricao} caminho="/">
@@ -19,7 +19,7 @@ const chaves = ['quicksort', 'hash', 'radix'] as const;
       <h1>{t.hero.h1}</h1>
       <p>{t.hero.p}</p>
       <p class="acoes">
-        <a class="botao" href={caso}>{t.hero.cta}</a>
+        <a class="botao" href="#casos">{t.hero.cta}</a>
         <a href={`/files/victor-kaillo-cv-${idioma}.pdf`}>{t.hero.cv}</a>
         <a href="https://www.linkedin.com/in/victor-s-engineer">LinkedIn</a>
         <a href="https://github.com/victorkaillo">GitHub</a>
@@ -36,17 +36,20 @@ const chaves = ['quicksort', 'hash', 'radix'] as const;
     <p class="nota">{t.numeros.nota} {medidoEm[idioma]} {t.numeros.nota2}</p>
   </section>
 
-  <section class="faixa dupla claro">
-    <div>
-      <h2>{t.caso.h2}</h2>
-      <p>{t.caso.p}</p>
-      <dl class="pontos">{t.caso.pontos.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
-      <p><a class="botao" href={caso}>{t.caso.link}</a></p>
-    </div>
-    <figure>
-      <Image class="moldura" src={painel} alt={t.caso.alt} width={1200} />
-      <figcaption class="nota">{t.caso.legenda}</figcaption>
-    </figure>
+  <section id="casos" class="faixa claro">
+    <h2>{t.casos.h2}</h2>
+    <div class="tres cartoes">{t.casos.itens.map((c) => <article class="cartao">
+      <div class="vista">
+        {c.id === 'ekklesia' && <Image src={painel} alt="" width={800} />}
+        {c.id === 'agent' && <ul class="rotas">{t.casos.rotas.map(([m, f]) => <li><q>{m}</q><span>{f}</span></li>)}</ul>}
+        {c.id === 'evals' && <ul class="barras">{t.casos.camadas.map(([a, n]) => <li><span>{a}</span><strong>{n}</strong><i style={`width:${(Number(n) / 121) * 100}%`} /></li>)}</ul>}
+      </div>
+      <p class="tipo">{c.tipo}</p>
+      <h3>{c.nome}</h3>
+      <p>{c.texto}</p>
+      <p class="nota">{c.base}</p>
+      <p class="fim"><a href={`${base}${c.id}/`} aria-label={`${t.casos.ler}: ${c.nome}`}>{t.casos.ler}</a></p>
+    </article>)}</div>
   </section>
 
   <section id="trabalho" class="faixa">

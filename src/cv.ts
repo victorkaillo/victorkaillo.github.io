@@ -16,6 +16,7 @@ const pt = {
     pontos: [
       'Construí do zero o backend em FastAPI, PostgreSQL e Redis, o painel em Next.js e o app para iOS e Android com Capacitor.',
       'Criei o agente de WhatsApp com LangGraph, Claude e RAG, com um segundo provedor de reserva.',
+      'Criei o validador do agente: 181 casos de roteamento, conversa e RAG, com relatório de qualidade escrito por IA.',
       'Integrei cartão, Pix, boleto e compras na App Store e no Google Play, com estorno automático quando o aluno paga no cartão e no Pix.',
       'Mantenho mais de 3.300 testes no backend, com lint, tipos e migrations no CI de cada pull request do backend.',
     ],
@@ -55,6 +56,7 @@ const en: Cv = {
     pontos: [
       'Built the whole product from scratch: a FastAPI, PostgreSQL and Redis backend, a Next.js dashboard, and an iOS and Android app with Capacitor.',
       'Created the WhatsApp agent with LangGraph, Claude and RAG, with a second provider as fallback.',
+      'Created the agent evaluator: 181 routing, conversation and RAG cases, with an AI-written quality report.',
       'Integrated card, Pix, boleto, App Store and Google Play payments, with automatic refunds when a student pays by both card and Pix.',
       'Maintain over 3,300 backend tests, with linting, type checks and migrations in CI for every backend pull request.',
     ],

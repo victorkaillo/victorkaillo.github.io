@@ -109,14 +109,14 @@ export const experiencia = [
 const pt = {
   lang: 'pt-BR',
   outro: { rotulo: 'English', codigo: 'en' },
-  nav: { projeto: 'Ekklesia', trabalho: 'Como trabalho', estudos: 'Estudos', contato: 'Contato' },
+  nav: { projeto: 'Casos', trabalho: 'Como trabalho', estudos: 'Estudos', contato: 'Contato' },
   titulo: 'Victor Kaillo, engenheiro backend em Python',
   descricao:
     'Engenheiro backend em Python, com IA aplicada. Criador do Ekklesia, plataforma multi-igreja em produção no WhatsApp, na web, na App Store e no Google Play.',
   hero: {
     h1: 'Engenheiro backend em Python, com IA aplicada',
-    p: 'Sou Victor Kaillo. Criei do zero o Ekklesia, uma plataforma para igrejas que funciona no WhatsApp, na web e nas lojas de aplicativos.',
-    cta: 'Ver o estudo de caso',
+    p: 'Sou Victor Kaillo. Construo plataformas e agentes de IA e os levo à produção, do backend ao app.',
+    cta: 'Ver os estudos de caso',
     cv: 'Currículo em PDF',
     alt: 'Tela inicial do app Ekklesia com o devocional do dia e a próxima lição',
     alt2: 'Tela de uma lição do app Ekklesia, com áudio e texto',
@@ -127,23 +127,21 @@ const pt = {
       ['3.300+', 'testes automatizados no backend'],
       ['370+', 'pull requests integrados desde março de 2026'],
       ['13 mil+', 'mensagens entregues'],
-      ['600+', 'lições nos cursos da plataforma'],
+      ['590+', 'lições nos cursos da plataforma'],
     ],
-    nota: 'Medido em',
+    nota: 'Números do Ekklesia, medidos em',
     nota2: '(valores arredondados para baixo).',
   },
-  caso: {
-    h2: 'Um produto inteiro, do webhook à loja de aplicativos',
-    p: 'O Ekklesia acompanha quem chega à igreja: entrega lições e devocionais, responde perguntas com base no material dos cursos e mostra ao pastor quem parou no caminho.',
-    pontos: [
-      ['Backend', 'FastAPI e SQLAlchemy assíncronos, PostgreSQL, Redis e 112 migrations.'],
-      ['IA', 'Agente em LangGraph com Claude, busca semântica no material e um segundo provedor de reserva.'],
-      ['Pagamentos', 'Cartão, Pix, boleto e compra nas lojas, para igrejas e alunos.'],
-      ['Produto', 'Painel em Next.js e app para iOS e Android com Capacitor.'],
+  casos: {
+    h2: 'Estudos de caso',
+    ler: 'Ler o estudo de caso',
+    itens: [
+      { id: 'ekklesia', tipo: 'Plataforma', nome: 'Ekklesia', texto: 'Acompanhamento de quem chega à igreja, com lições, painel para o pastor, app e pagamentos.', base: 'FastAPI, PostgreSQL, Next.js, Capacitor' },
+      { id: 'agent', tipo: 'Agente de IA', nome: 'Agente conversacional', texto: 'Conversa pelo WhatsApp: entende a intenção, busca no material e conduz lições, provas e cadastros.', base: 'LangGraph, Claude, Voyage AI, FAISS' },
+      { id: 'evals', tipo: 'Avaliação de IA', nome: 'Validador do agente', texto: 'Roda 181 casos contra o agente, mostra o que falhou e gera um relatório de qualidade.', base: 'Python, FastAPI, Next.js, Claude' },
     ],
-    link: 'Ler o estudo de caso',
-    alt: 'Painel do Ekklesia com o andamento de cada membro, usando dados fictícios',
-    legenda: 'Painel da igreja. Dados fictícios.',
+    rotas: [['quero minha lição', 'Lição'], ['qual a agenda da semana?', 'Agenda'], ['to triste mas quero estudar a biblia', 'Conversa']],
+    camadas: [['Roteamento', 121, 'casos: a intenção foi entendida?'], ['Conversa completa', 32, 'casos: o agente inteiro, com banco de dados.'], ['Respostas com fonte', 28, 'casos: a resposta segue o material?']],
   },
   trabalho: {
     h2: 'Um teste só vale se ele falha quando deve',
@@ -182,7 +180,6 @@ const pt = {
     h2: 'Outros projetos',
     itens: [
       { nome: 'Livraria Kaillo', texto: 'Loja de livros em Next.js, com entrega pelos Correios ou retirada na igreja.', url: 'https://livraria.ekklesiaai.com', estado: 'No ar' },
-      { nome: 'Site do Pr. Jayro Kaillo', texto: 'Site pessoal com livros, eventos e textos.', url: 'https://jayrokaillo.github.io/', estado: 'No ar' },
       { nome: 'Plataforma de cursos', texto: 'Venda de cursos com lições, áudio e um assistente treinado no material.', url: '', estado: 'Em construção' },
     ],
   },
@@ -197,14 +194,14 @@ type Textos = typeof pt;
 const en: Textos = {
   lang: 'en',
   outro: { rotulo: 'Português', codigo: 'pt' },
-  nav: { projeto: 'Ekklesia', trabalho: 'How I work', estudos: 'Studies', contato: 'Contact' },
+  nav: { projeto: 'Case studies', trabalho: 'How I work', estudos: 'Studies', contato: 'Contact' },
   titulo: 'Victor Kaillo, Python backend engineer',
   descricao:
     'Python backend engineer working with applied AI. Creator of Ekklesia, a multi-tenant platform running on WhatsApp, the web, the App Store and Google Play.',
   hero: {
     h1: 'Python backend engineer working with applied AI',
-    p: "I'm Victor Kaillo. I built Ekklesia from scratch: a platform for churches that works on WhatsApp, on the web and in the app stores.",
-    cta: 'Read the case study',
+    p: "I'm Victor Kaillo. I build platforms and AI agents and take them to production, from backend to app.",
+    cta: 'See the case studies',
     cv: 'Résumé in PDF',
     alt: 'Ekklesia app home screen with the daily devotional and the next lesson',
     alt2: 'A lesson in the Ekklesia app, with audio and text',
@@ -215,23 +212,21 @@ const en: Textos = {
       ['3,300+', 'automated backend tests'],
       ['370+', 'pull requests merged since March 2026'],
       ['13,000+', 'messages delivered'],
-      ['600+', 'lessons in the platform’s courses'],
+      ['590+', 'lessons in the platform’s courses'],
     ],
-    nota: 'Measured on',
+    nota: 'Ekklesia figures, measured on',
     nota2: '(figures rounded down).',
   },
-  caso: {
-    h2: 'A whole product, from webhook to app store',
-    p: 'Ekklesia follows up with people who are new to a church. It delivers lessons and devotionals, answers questions from the course material, and shows the pastor who has stalled.',
-    pontos: [
-      ['Backend', 'Async FastAPI and SQLAlchemy, PostgreSQL, Redis and 112 migrations.'],
-      ['AI', 'A LangGraph agent on Claude, semantic search over the material, and a second provider as fallback.'],
-      ['Payments', 'Card, Pix, boleto and in-app purchases, for churches and students.'],
-      ['Product', 'A Next.js dashboard and an iOS and Android app built with Capacitor.'],
+  casos: {
+    h2: 'Case studies',
+    ler: 'Read the case study',
+    itens: [
+      { id: 'ekklesia', tipo: 'Platform', nome: 'Ekklesia', texto: 'Follow-up for people who are new to a church, with lessons, a dashboard for the pastor, an app and payments.', base: 'FastAPI, PostgreSQL, Next.js, Capacitor' },
+      { id: 'agent', tipo: 'AI agent', nome: 'Conversational agent', texto: 'Talks to people on WhatsApp: works out the intent, searches the material and runs lessons, exams and sign-ups.', base: 'LangGraph, Claude, Voyage AI, FAISS' },
+      { id: 'evals', tipo: 'AI evaluation', nome: 'Agent evaluator', texto: 'Runs 181 cases against the agent, shows what failed and writes a quality report.', base: 'Python, FastAPI, Next.js, Claude' },
     ],
-    link: 'Read the case study',
-    alt: "Ekklesia dashboard showing each member's progress, with fictional data",
-    legenda: 'Church dashboard (in Portuguese). Fictional data.',
+    rotas: [['I want my lesson', 'Lesson'], ['what’s on this week?', 'Schedule'], ['im sad but i want to study the bible', 'Conversation']],
+    camadas: [['Routing', 121, 'cases: was the intent understood?'], ['Full conversation', 32, 'cases: the whole agent, with its database.'], ['Answers from the material', 28, 'cases: does the answer follow the source?']],
   },
   trabalho: {
     h2: 'A test only counts if it fails when it should',
@@ -270,7 +265,6 @@ const en: Textos = {
     h2: 'Other projects',
     itens: [
       { nome: 'Livraria Kaillo', texto: 'A bookshop in Next.js, with postal delivery or pickup at the church.', url: 'https://livraria.ekklesiaai.com', estado: 'Live' },
-      { nome: "Pastor Jayro Kaillo's website", texto: 'A personal site with books, events and articles.', url: 'https://jayrokaillo.github.io/', estado: 'Live' },
       { nome: 'Course platform', texto: 'Course sales with lessons, audio and an assistant trained on the material.', url: '', estado: 'In progress' },
     ],
   },
@@ -287,7 +281,7 @@ const casoPt = {
   descricao: 'Como construí o Ekklesia: arquitetura, decisões difíceis e números de uma plataforma multi-igreja com IA no WhatsApp.',
   voltar: 'Início',
   h1: 'Ekklesia: o acompanhamento da igreja, no WhatsApp',
-  intro: 'Plataforma que entrega lições, tira dúvidas e mostra ao pastor quem precisa de atenção. Cuido de tudo: produto, backend, web, app, pagamentos e operação.',
+  intro: 'Plataforma que entrega lições, tira dúvidas e mostra ao pastor quem precisa de atenção. Respondo pelo produto e pela engenharia.',
   fatos: [
     ['Papel', 'Fundador e engenheiro'],
     ['Início', 'Março de 2026'],
@@ -319,7 +313,6 @@ const casoPt = {
       ['Muitas igrejas, dados separados', 'Cada igreja só pode ver os próprios dados, sem que a plataforma precise de um banco por cliente.', 'O número de WhatsApp que recebe a mensagem, ou o login no app, identifica a igreja, e as consultas filtram por ela. As credenciais de cada uma ficam cifradas no banco.'],
       ['O limite de conversas do WhatsApp', 'O WhatsApp limita quantas conversas um número pode iniciar por dia, e o mesmo número atende públicos diferentes.', 'Um teto diário para os envios das igrejas deixa o resto do limite livre para os alunos do portal, com aviso antes de chegar perto.'],
       ['Cartão, Pix e lojas ao mesmo tempo', 'A mesma pessoa pode pagar por caminhos diferentes, e o servidor não consegue estornar uma compra feita na Apple ou no Google.', 'Na assinatura do aluno, se o cartão e o Pix forem pagos, o segundo é estornado automaticamente. O acesso acompanha a situação do pagamento em cada meio.'],
-      ['IA que não pode ficar muda', 'O assistente depende de um provedor externo, que pode falhar, recusar a chamada ou atingir o limite de uso.', 'Qualquer erro do Claude passa a pergunta para um GPT de reserva. Se a busca semântica cair, entra uma busca por palavras.'],
     ],
   },
   ia: {
@@ -327,7 +320,7 @@ const casoPt = {
     itens: [
       ['No atendimento', 'O agente encaminha cada mensagem para um fluxo próprio, como lição, prova ou cadastro. As perguntas abertas são respondidas com trechos do material dos cursos.'],
       ['No conteúdo', 'As lições viram áudio com vozes sintéticas. A transcrição do áudio é comparada ao roteiro antes de publicar. Já são 140 áudios publicados.'],
-      ['Na engenharia', 'Uso agentes para escrever e revisar código. Toda mudança passa por testes e review, e só entra com a minha aprovação.'],
+      ['Na engenharia', 'Uso agentes para escrever e revisar código. Testes automatizados e review fazem parte do processo, e nada entra sem a minha aprovação.'],
     ],
   },
   telas: {
@@ -350,7 +343,7 @@ const casoEn: Caso = {
   descricao: 'How I built Ekklesia: architecture, hard decisions and numbers from a multi-tenant platform with AI on WhatsApp.',
   voltar: 'Home',
   h1: 'Ekklesia: church follow‑up, on WhatsApp',
-  intro: 'A platform that delivers lessons, answers questions and shows pastors who needs attention. I handle all of it: product, backend, web, app, payments and operations.',
+  intro: 'A platform that delivers lessons, answers questions and shows pastors who needs attention. I lead product and engineering.',
   fatos: [
     ['Role', 'Founder and engineer'],
     ['Started', 'March 2026'],
@@ -382,7 +375,6 @@ const casoEn: Caso = {
       ['Many churches, separate data', 'Each church may only see its own data, without the platform needing one database per customer.', 'The WhatsApp number that receives a message, or the app login, identifies the church, and queries filter by it. Each church’s credentials are encrypted in the database.'],
       ['The WhatsApp conversation limit', 'WhatsApp limits how many conversations a number can start each day, and the same number serves different audiences.', 'A daily cap on messages sent for churches keeps the rest of the limit free for the portal’s students, with a warning before it gets close.'],
       ['Card, Pix and app stores at once', 'The same person can pay in different ways, and the server cannot refund a purchase made through Apple or Google.', 'On student subscriptions, if both card and Pix are paid, the second one is refunded automatically. Access follows the payment status of each method.'],
-      ['AI that cannot go silent', 'The assistant depends on an outside provider, which can fail, reject a call or hit a usage limit.', 'Any Claude error sends the question to a fallback GPT model. If semantic search is down, keyword search takes over.'],
     ],
   },
   ia: {
@@ -390,7 +382,7 @@ const casoEn: Caso = {
     itens: [
       ['Answering people', 'The agent routes each message to its own flow, such as a lesson, an exam or a sign-up. Open questions are answered with passages from the course material.'],
       ['Making content', 'Lessons become audio with synthetic voices. The audio transcript is compared with the script before publishing. 140 audio files have been published.'],
-      ['Engineering', 'I use agents to write and review code. Every change goes through tests and review, and only lands with my approval.'],
+      ['Engineering', 'I use agents to write and review code. Automated tests and review are part of the process, and nothing lands without my approval.'],
     ],
   },
   telas: {
