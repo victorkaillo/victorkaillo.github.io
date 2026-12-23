@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://victorkaillo.github.io/sitemap.xml

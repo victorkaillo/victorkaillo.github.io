@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { casos, textos, type Idioma } from '../textos';
+import { medidoEm } from '../dados';
+import caminho from '../assets/app-caminho.png';
+import licao from '../assets/app-licao.png';
+import painel from '../assets/painel.png';
+const { idioma } = Astro.props as { idioma: Idioma };
+const c = casos[idioma], t = textos[idioma];
+---
+<Base idioma={idioma} titulo={`${c.titulo} | Victor Kaillo`} descricao={c.descricao} caminho="/ekklesia/">
+  <section class="faixa azul abre">
+    <h1>{c.h1}</h1>
+    <p>{c.intro}</p>
+    <dl class="quatro">{c.fatos.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+  </section>
+
+  <section class="faixa texto">
+    <h2>{c.problema.h2}</h2>
+    {c.problema.p.map((p) => <p>{p}</p>)}
+  </section>
+
+  <section class="faixa claro">
+    <h2>{c.arquitetura.h2}</h2>
+    <p class="intro">{c.arquitetura.p}</p>
+    <ol class="mapa">{c.arquitetura.colunas.map(([nome, itens]) => <li>
+      <h3>{nome}</h3>
+      <ul>{(itens as string[]).map((i) => <li>{i}</li>)}</ul>
+    </li>)}</ol>
+  </section>
+
+  <section class="faixa">
+    <h2>{c.decisoes.h2}</h2>
+    {c.decisoes.itens.map(([nome, p, e]) => <article class="decisao">
+      <h3>{nome}</h3>
+      <div><h4>{c.decisoes.problema}</h4><p>{p}</p></div>
+      <div><h4>{c.decisoes.escolha}</h4><p>{e}</p></div>
+    </article>)}
+  </section>
+
+  <section class="faixa claro">
+    <h2>{c.ia.h2}</h2>
+    <dl class="tres">{c.ia.itens.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+    <p class="acoes">{t.casos.itens.filter((i) => i.id === 'agent' || i.id === 'evals').map((i) => <a href={`${idioma === 'pt' ? '/' : '/en/'}${i.id}/`}>{i.nome}</a>)}</p>
+  </section>
+
+  <section class="faixa">
+    <h2>{c.telas.h2}</h2>
+    <div class="telas">
+      <Image class="moldura" src={caminho} alt={c.telas.alts[0]} width={560} />
+      <Image class="moldura" src={licao} alt={c.telas.alts[1]} width={560} />
+      <Image class="moldura" src={painel} alt={c.telas.alts[2]} width={1200} />
+    </div>
+    <p class="nota">{c.telas.legenda}</p>
+  </section>
+
+  <section class="faixa numeros claro">
+    <h2>{c.resultado.h2}</h2>
+    <p class="intro">{c.resultado.p}</p>
+    <dl>{t.numeros.itens.map(([v, r]) => <div><dt>{r}</dt><dd>{v}</dd></div>)}</dl>
+    <p class="nota">{t.numeros.nota} {medidoEm[idioma]} {t.numeros.nota2}</p>
+    <p class="acoes">
+      <a class="botao" href="https://app.ekklesiaai.com/igrejas">{c.resultado.site}</a>
+      <a href="https://apps.apple.com/br/app/ekklesia-sua-igreja/id6830306443">{c.resultado.lojas[0]}</a>
+      <a href="https://play.google.com/store/apps/details?id=com.ekklesiaai.app">{c.resultado.lojas[1]}</a>
+    </p>
+  </section>
+</Base>
