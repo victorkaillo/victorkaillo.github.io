@@ -137,7 +137,7 @@ const pt = {
     ler: 'Ler o estudo de caso',
     itens: [
       { id: 'ekklesia', tipo: 'Plataforma', nome: 'Ekklesia', texto: 'Acompanhamento de quem chega à igreja, com lições, painel para o pastor, app e pagamentos.', base: 'FastAPI, PostgreSQL, Next.js, Capacitor' },
-      { id: 'agent', tipo: 'Agente de IA', nome: 'Agente conversacional', texto: 'Conversa pelo WhatsApp: entende a intenção, busca no material e conduz lições, provas e cadastros.', base: 'LangGraph, Claude, Voyage AI, FAISS' },
+      { id: 'agent', tipo: 'Agente de IA', nome: 'Agente conversacional', texto: 'Conversa pelo WhatsApp: entende a intenção, busca no material e conduz lições e provas.', base: 'LangGraph, Claude, Voyage AI, FAISS' },
       { id: 'evals', tipo: 'Avaliação de IA', nome: 'Validador do agente', texto: 'Roda 181 casos contra o agente, mostra o que falhou e gera um relatório de qualidade.', base: 'Python, FastAPI, Next.js, Claude' },
     ],
     rotas: [['quero minha lição', 'Lição'], ['qual a agenda da semana?', 'Agenda'], ['to triste mas quero estudar a biblia', 'Conversa']],
@@ -222,7 +222,7 @@ const en: Textos = {
     ler: 'Read the case study',
     itens: [
       { id: 'ekklesia', tipo: 'Platform', nome: 'Ekklesia', texto: 'Follow-up for people who are new to a church, with lessons, a dashboard for the pastor, an app and payments.', base: 'FastAPI, PostgreSQL, Next.js, Capacitor' },
-      { id: 'agent', tipo: 'AI agent', nome: 'Conversational agent', texto: 'Talks to people on WhatsApp: works out the intent, searches the material and runs lessons, exams and sign-ups.', base: 'LangGraph, Claude, Voyage AI, FAISS' },
+      { id: 'agent', tipo: 'AI agent', nome: 'Conversational agent', texto: 'Talks to people on WhatsApp: works out the intent, searches the material and runs lessons and exams.', base: 'LangGraph, Claude, Voyage AI, FAISS' },
       { id: 'evals', tipo: 'AI evaluation', nome: 'Agent evaluator', texto: 'Runs 181 cases against the agent, shows what failed and writes a quality report.', base: 'Python, FastAPI, Next.js, Claude' },
     ],
     rotas: [['I want my lesson', 'Lesson'], ['what’s on this week?', 'Schedule'], ['im sad but i want to study the bible', 'Conversation']],
@@ -318,7 +318,7 @@ const casoPt = {
   ia: {
     h2: 'Onde a IA entra',
     itens: [
-      ['No atendimento', 'O agente encaminha cada mensagem para um fluxo próprio, como lição, prova ou cadastro. As perguntas abertas são respondidas com trechos do material dos cursos.'],
+      ['No atendimento', 'O agente encaminha cada mensagem para um fluxo próprio, como lição, prova ou agenda. As perguntas abertas são respondidas com trechos do material dos cursos.'],
       ['No conteúdo', 'As lições viram áudio com vozes sintéticas. A transcrição do áudio é comparada ao roteiro antes de publicar. Já são 140 áudios publicados.'],
       ['Na engenharia', 'Uso agentes para escrever e revisar código. Testes automatizados e review fazem parte do processo, e nada entra sem a minha aprovação.'],
     ],
@@ -380,7 +380,7 @@ const casoEn: Caso = {
   ia: {
     h2: 'Where AI comes in',
     itens: [
-      ['Answering people', 'The agent routes each message to its own flow, such as a lesson, an exam or a sign-up. Open questions are answered with passages from the course material.'],
+      ['Answering people', 'The agent routes each message to its own flow, such as a lesson, an exam or the schedule. Open questions are answered with passages from the course material.'],
       ['Making content', 'Lessons become audio with synthetic voices. The audio transcript is compared with the script before publishing. 140 audio files have been published.'],
       ['Engineering', 'I use agents to write and review code. Automated tests and review are part of the process, and nothing lands without my approval.'],
     ],

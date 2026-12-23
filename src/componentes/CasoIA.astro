@@ -26,10 +26,10 @@ const outros = t.casos.itens.filter((i) => i.id !== caso);
   </section>
 
   <section class="faixa">
-    <h2>{c.exemplos.h2}</h2>
+    <h2 id="exemplos">{c.exemplos.h2}</h2>
     <p class="intro">{c.exemplos.p}</p>
     {caso === 'evals' && <dl class="tres camadas">{t.casos.camadas.map(([a, n, p]) => <div><dt>{a}</dt><dd><strong>{n}</strong> {p}</dd></div>)}</dl>}
-    <table class="mensagens">
+    <table class="mensagens" aria-labelledby="exemplos">
       <thead><tr>{c.exemplos.colunas.map((h) => <th scope="col">{h}</th>)}</tr></thead>
       <tbody>{c.exemplos.linhas.map(([m, f, q]) => <tr><td><q>{m}</q></td><td><strong>{f}</strong></td><td>{q}</td></tr>)}</tbody>
     </table>
